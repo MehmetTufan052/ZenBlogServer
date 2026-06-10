@@ -1,8 +1,11 @@
+using ZenBlog.API.Endpoints.Registration;
+using ZenBlog.Application.Extensions;
 using ZenBlog.Persistence.Extensions;
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
+builder.Services.AddApplication();
 builder.Services.AddPersistence(builder.Configuration);
 builder.Services.AddControllers();
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
@@ -21,5 +24,8 @@ app.UseHttpsRedirection();
 app.UseAuthorization();
 
 app.MapControllers();
+
+app.MapGroup(prefix: "/api")
+   .RegisterEndpoints();
 
 app.Run();
