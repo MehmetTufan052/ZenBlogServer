@@ -8,7 +8,7 @@ using ZenBlog.Domain.Entities;
 
 namespace ZenBlog.Application.Features.Categories.Handlers
 {
-    public class GetCategoryQueryHandler(IRepository<Category> _repository, IMapper _mapper) : IRequestHandler<GetCategoryQuery, BaseResult<List<GetCategoryQueryResult>>
+    public class GetCategoryQueryHandler(IRepository<Category> _repository, IMapper _mapper) : IRequestHandler<GetCategoryQuery, BaseResult<List<GetCategoryQueryResult>>>
     {
         public async Task<BaseResult<List<GetCategoryQueryResult>>> Handle(GetCategoryQuery request, CancellationToken cancellationToken)
         {
