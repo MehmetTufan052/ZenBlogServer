@@ -1,4 +1,5 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -8,7 +9,7 @@ using ZenBlog.Domain.Entities;
 
 namespace ZenBlog.Persistence.Context
 {
-    public class AppDbContext(DbContextOptions options) : DbContext(options)
+    public class AppDbContext(DbContextOptions options) : IdentityDbContext<AppUser,AppRole,string>(options)
     {
         public DbSet<Blog> Blogs { get; set; }
         public DbSet<Category> Categories { get; set; }
