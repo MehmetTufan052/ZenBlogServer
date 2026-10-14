@@ -13,14 +13,14 @@ using ZenBlog.Domain.Entities;
 namespace ZenBlog.Application.Features.Categories.Handlers
 {
     internal class CreateCategoryCommandHandler(IRepository<Category> _repository,IUnitOfWork _unitOfWork,IMapper
-        _mapper) : IRequestHandler<CreateCategoryCommand, BaseResult<bool>>
+        _mapper) : IRequestHandler<CreateCategoryCommand, BaseResult<object>>
     {
-        public async Task<BaseResult<bool>> Handle(CreateCategoryCommand request, CancellationToken cancellationToken)
+        public async Task<BaseResult<object>> Handle(CreateCategoryCommand request, CancellationToken cancellationToken)
         {
             var category=_mapper.Map<Category>(request);
-            await _repository.CreateAsync(category);
-            var result=await _unitOfWork.SaveChangesAsync();
-            return result ? BaseResult<bool>.Success(result) : BaseResult<bool>.Fail("Category couldn't be added");
+             await _repository.CreateAsync(category);
+             await _unitOfWork.SaveChangesAsync();
+            return BaseResult<object>.Success(category);
         }
     }
 }
