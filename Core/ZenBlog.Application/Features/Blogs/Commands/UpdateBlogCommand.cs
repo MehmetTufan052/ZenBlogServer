@@ -1,27 +1,22 @@
-﻿using System;
+﻿using MediatR;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using ZenBlog.Application.Base;
-using ZenBlog.Application.Features.Categories.Queries;
-using ZenBlog.Application.Features.Categories.Results;
-using ZenBlog.Domain.Entities;
 
-namespace ZenBlog.Application.Features.Blogs.Results
+namespace ZenBlog.Application.Features.Blogs.Commands
 {
-    public class GetBlogsQueryResult : BaseDto
+    public class UpdateBlogCommand:IRequest<BaseResult<object>>
     {
+        public Guid Id { get; set; }
         public string Title { get; set; }
         public string CoverImage { get; set; }
         public string BlogImage { get; set; }
         public string Description { get; set; }
 
         public Guid CategoryId { get; set; }
-        public GetCategoryQueryResult Category { get; set; }
         public string UserId { get; set; }
-  
-        //public AppUser User { get; set; }
-        //public IList<Comment> Comments { get; set; }
     }
 }

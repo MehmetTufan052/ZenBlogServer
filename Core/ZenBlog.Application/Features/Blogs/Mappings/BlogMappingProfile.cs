@@ -6,7 +6,7 @@ using System.Text;
 using System.Threading.Tasks;
 using ZenBlog.Application.Features.Blogs.Commands;
 using ZenBlog.Application.Features.Blogs.Queries;
-using ZenBlog.Application.Features.Blogs.Results;
+using ZenBlog.Application.Features.Blogs.Result;
 using ZenBlog.Domain.Entities;
 
 namespace ZenBlog.Application.Features.Blogs.Mappings
@@ -18,6 +18,8 @@ namespace ZenBlog.Application.Features.Blogs.Mappings
             CreateMap<Blog, GetBlogsQueryResult>().ReverseMap();
             CreateMap<Blog, CreateBlogCommand>().ReverseMap();
             CreateMap<Blog, GetBlogByIdQueryResult>().ReverseMap();
+            CreateMap<Blog, UpdateBlogCommand>().ReverseMap();
+            CreateMap<Blog, GetBlogsByCategoryIdQueryResult>().ReverseMap();
         }
     }
 }

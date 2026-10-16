@@ -1,7 +1,11 @@
 ﻿using MediatR;
+using Microsoft.AspNetCore.Builder;
+using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Routing;
 using ZenBlog.Application.Features.Users.Commands;
+using HttpResults = Microsoft.AspNetCore.Http.Results;
 
-namespace ZenBlog.API.Endpoints
+namespace ZenBlog.Application.Features.Users.Endpoints
 {
     public static class UserEndpoints
     {
@@ -13,7 +17,7 @@ namespace ZenBlog.API.Endpoints
                 async (IMediator mediator, CreateUserCommand command) =>
             {
                 var response = await mediator.Send(command);
-                return response.IsSuccess ? Results.Ok(response) : Results.BadRequest(response);
+                return response.IsSuccess ? HttpResults.Ok(response) : HttpResults.BadRequest(response);
             });
         }
 

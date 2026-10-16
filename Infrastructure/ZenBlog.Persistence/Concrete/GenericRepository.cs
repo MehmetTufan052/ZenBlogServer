@@ -31,7 +31,7 @@ public class GenericRepository<TEntity>(AppDbContext _context) : IRepository<TEn
 
     public IQueryable<TEntity> GetQuery()
     {
-        throw new NotImplementedException();
+        return _table;
     }
 
     public async Task<TEntity> GetSingleAsync(Expression<Func<TEntity, bool>> filter)

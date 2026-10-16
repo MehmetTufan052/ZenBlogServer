@@ -1,0 +1,31 @@
+﻿using AutoMapper;
+using MediatR;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using ZenBlog.Application.Base;
+using ZenBlog.Application.Contracts.Persistence;
+using ZenBlog.Application.Features.Comments.Queries;
+using ZenBlog.Application.Features.Comments.Result;
+using ZenBlog.Domain.Entities;
+
+namespace ZenBlog.Application.Features.Comments.Handlers
+{
+    public class GetCommentByIdQueryHandler(IRepository<Comment> _repository, IMapper _mapper) : IRequestHandler<GetCommentByIdQuery, BaseResult<GetCommentsQueryResult>>
+    {
+        public async Task<BaseResult<GetCommentsQueryResult>> Handle(GetCommentByIdQuery request, CancellationToken cancellationToken)
+        {
+          var value = await _repository.GetByIdAsync(request.Id);
+            if(value is null)
+            {
+                return BaseResult<GetCommentsQueryResult>.NotFound($"Comment not found.");
+            }
+            var comment = _mapper.Map<GetCommentsQueryResult>(value);
+
+            return BaseResult<GetCommentsQueryResult>.Success(comment);
+
+        }
+    }
+}
