@@ -1,6 +1,7 @@
 ﻿using ZenBlog.Application.Features.Blogs.Endpoints;
 using ZenBlog.Application.Features.Categories.Endpoints;
 using ZenBlog.Application.Features.Comments.Endpoints;
+using ZenBlog.Application.Features.SubComments.Endpoints;
 using ZenBlog.Application.Features.Users.Endpoints;
 
 namespace ZenBlog.API.EndpointsRegistration
@@ -16,6 +17,8 @@ namespace ZenBlog.API.EndpointsRegistration
             app.RegisterUserEndpoints();
 
             app.RegisterCommentEndpoints();
+
+            app.RegisterSubCommentEndpoints();
         } 
     }
 }

@@ -18,6 +18,7 @@ namespace ZenBlog.Application.Features.Comments.Mappings
             CreateMap<Comment, GetCommentsQueryResult>().ReverseMap();   
             CreateMap<Comment, CreateCommentCommand>().ReverseMap();   
             CreateMap<Comment, GetCommentByIdQuery>().ReverseMap();   
+            CreateMap<Comment, UpdateCommentCommand>().ReverseMap();   
         }
     }
 }
