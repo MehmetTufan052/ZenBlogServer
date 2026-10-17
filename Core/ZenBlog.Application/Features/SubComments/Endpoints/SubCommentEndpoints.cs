@@ -17,7 +17,7 @@ namespace ZenBlog.Application.Features.SubComments.Endpoints
     {
         public static void RegisterSubCommentEndpoints(this IEndpointRouteBuilder app)
         {
-            var subComments= app.MapGroup("/subComments").WithTags("SubComments");
+            var subComments = app.MapGroup("/subComments").WithTags("SubComments");
 
             subComments.MapPost("",
                 async (CreateSubCommentCommand command, IMediator mediator) =>
@@ -37,6 +37,20 @@ namespace ZenBlog.Application.Features.SubComments.Endpoints
                 async (Guid id, IMediator _mediator) =>
                 {
                     var response = await _mediator.Send(new GetSubCommentByIdQuery(id));
+                    return response.IsSuccess ? Results.Ok(response) : Results.BadRequest(response);
+                });
+
+            subComments.MapPut("",
+                async (UpdateSubCommentCommand command, IMediator _mediator) =>
+                {
+                    var response = await _mediator.Send(command);
+                    return response.IsSuccess ? Results.Ok(response) : Results.BadRequest(response);
+                });
+
+            subComments.MapDelete("{id}",
+                async (Guid id, IMediator _mediator) =>
+                {
+                    var response = await _mediator.Send(new RemoveSubCommentCommand(id));
                     return response.IsSuccess ? Results.Ok(response) : Results.BadRequest(response);
                 });
         }
