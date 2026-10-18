@@ -8,6 +8,8 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using ZenBlog.Application.Features.Messages.Commands;
+using ZenBlog.Application.Features.Messages.Queries;
+using ZenBlog.Application.Features.Messages.Result;
 
 namespace ZenBlog.Application.Features.Messages.Endpoints
 {
@@ -21,6 +23,33 @@ namespace ZenBlog.Application.Features.Messages.Endpoints
                 async (CreateMessageCommand command, IMediator _mediator) =>
                 {
                     var result = await _mediator.Send(command);
+                    return result.IsSuccess ? Results.Ok(result) : Results.BadRequest(result);
+                });
+
+            messages.MapGet("",
+                async (IMediator _mediator) =>
+                {
+                    var result = await _mediator.Send(new GetMessagesQuery());
+                    return result.IsSuccess ? Results.Ok(result) : Results.BadRequest(result);
+                });
+
+            messages.MapGet("{id}"
+                , async (Guid id, IMediator _mediator) =>
+                {
+                    var result = await _mediator.Send(new GetMessageByIdQuery(id));
+                    return result.IsSuccess ? Results.Ok(result) : Results.BadRequest(result);
+                });
+
+            messages.MapPut("",
+                async (UpdateMessageCommand command, IMediator _mediator) =>
+                {
+                    var result = await _mediator.Send(command);
+                    return result.IsSuccess ? Results.Ok(result) : Results.BadRequest(result);
+                });
+            messages.MapDelete("{id}",
+                async (Guid id, IMediator _mediator) =>
+                {
+                    var result = await _mediator.Send(new RemoveMessageCommand(id));
                     return result.IsSuccess ? Results.Ok(result) : Results.BadRequest(result);
                 });
         }
