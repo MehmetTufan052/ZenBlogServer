@@ -30,6 +30,24 @@ namespace ZenBlog.Application.Features.Socials.Endpoints
                     var result = await _mediator.Send(new GetSocialQuery());
                     return result.IsSuccess ? Results.Ok(result) : Results.BadRequest(result);
                 });
+            socials.MapGet("{id}",
+                async (Guid id,IMediator _mediator) =>
+                {
+                    var result = await _mediator.Send(new GetSocialByIdQuery(id));
+                    return result.IsSuccess ? Results.Ok(result) : Results.BadRequest(result);
+                });
+            socials.MapPut("",
+                async (UpdateSocialCommand command,IMediator _mediator) =>
+                {
+                    var result = await _mediator.Send(command);
+                    return result.IsSuccess ? Results.Ok(result) : Results.BadRequest(result);
+                });
+            socials.MapDelete("{id}",
+                async (Guid id,IMediator _mediator) =>
+                {
+                    var result = await _mediator.Send(new RemoveSocialCommand(id));
+                    return result.IsSuccess ? Results.Ok(result) : Results.BadRequest(result);
+                });
         }
     }
 }

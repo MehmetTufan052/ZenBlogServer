@@ -16,6 +16,8 @@ namespace ZenBlog.Application.Features.Socials.Mappings
         {
              CreateMap<Social,CreateSocialCommand>().ReverseMap();   
              CreateMap<Social,GetSocialsQueryResult>().ReverseMap();   
+             CreateMap<Social,GetSocialByIdQueryResult>().ReverseMap();   
+             CreateMap<Social,UpdateSocialCommand>().ReverseMap();   
         }
     }
 }
