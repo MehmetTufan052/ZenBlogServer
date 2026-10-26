@@ -25,11 +25,13 @@ if (app.Environment.IsDevelopment())
 app.UseMiddleware<CustomExceptionHandlingMiddleware>();
 app.UseHttpsRedirection();
 
+app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapControllers();
 
 app.MapGroup(prefix: "/api")
+    .RequireAuthorization()
    .RegisterEndpoints();
 
 app.Run();
