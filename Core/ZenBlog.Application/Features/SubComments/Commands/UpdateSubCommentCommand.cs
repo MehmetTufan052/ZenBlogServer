@@ -12,7 +12,9 @@ namespace ZenBlog.Application.Features.SubComments.Commands
     public record UpdateSubCommentCommand : IRequest<BaseResult<object>>
     {
         public Guid Id { get; set; }
-        public string UserId { get; init; }
+        public string FirstName { get; set; }
+        public string LastName { get; set; }
+        public string Email { get; set; }
         public string Body { get; init; }
 
         public Guid CommentId { get; init; }

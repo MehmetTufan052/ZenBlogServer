@@ -12,7 +12,9 @@ namespace ZenBlog.Application.Features.SubComments.Commands
 {
     public record CreateSubCommentCommand :IRequest<BaseResult<object>>
     {
-        public string UserId { get; init; }
+        public string FirstName { get; set; }
+        public string LastName { get; set; }
+        public string Email { get; set; }
         public string Body { get; init; }
       
         [JsonIgnore]
