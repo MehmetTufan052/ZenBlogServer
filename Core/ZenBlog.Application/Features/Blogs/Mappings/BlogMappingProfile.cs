@@ -21,6 +21,7 @@ namespace ZenBlog.Application.Features.Blogs.Mappings
             CreateMap<Blog, UpdateBlogCommand>().ReverseMap();
             CreateMap<Blog, GetBlogsByCategoryIdQueryResult>().ReverseMap();
             CreateMap<Blog, GetLatest5BlogsQueryResult>().ReverseMap();
+            CreateMap<Category, GetBlogCategoryResult>().ReverseMap();
         }
     }
 }

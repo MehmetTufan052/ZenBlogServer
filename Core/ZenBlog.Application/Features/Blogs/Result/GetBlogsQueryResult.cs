@@ -20,6 +20,7 @@ namespace ZenBlog.Application.Features.Blogs.Result
         public string Description { get; set; }
 
         public Guid CategoryId { get; set; }
+        public GetBlogCategoryResult Category { get; set; }
         public string UserId { get; set; }
         public GetUsersQueryResult User { get; set; }
         public IList<GetCommentsQueryResult> Comments { get; set; }
