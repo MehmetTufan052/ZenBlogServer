@@ -24,7 +24,7 @@ namespace ZenBlog.Application.Features.Messages.Endpoints
                 {
                     var result = await _mediator.Send(command);
                     return result.IsSuccess ? Results.Ok(result) : Results.BadRequest(result);
-                });
+                }).AllowAnonymous();
 
             messages.MapGet("",
                 async (IMediator _mediator) =>

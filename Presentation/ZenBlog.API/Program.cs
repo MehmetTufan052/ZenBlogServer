@@ -63,6 +63,7 @@ app.UseAuthorization();
 app.MapControllers();
 
 app.MapGroup(prefix: "/api")
+    .RequireAuthorization()
    .RegisterEndpoints();
 
 app.Run();

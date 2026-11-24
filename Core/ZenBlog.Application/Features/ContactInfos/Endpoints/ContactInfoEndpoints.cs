@@ -24,7 +24,7 @@ namespace ZenBlog.Application.Features.ContactInfos.Endpoints
                 {
                     var result = await _mediator.Send(new GetContactInfosQuery());
                     return result.IsSuccess ? Results.Ok(result) : Results.BadRequest(result);
-                });
+                }).AllowAnonymous();
 
             contactInfos.MapGet("{id}",
                 async (Guid id, IMediator _mediator) =>
