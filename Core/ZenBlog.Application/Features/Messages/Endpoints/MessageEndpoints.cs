@@ -26,6 +26,18 @@ namespace ZenBlog.Application.Features.Messages.Endpoints
                     return result.IsSuccess ? Results.Ok(result) : Results.BadRequest(result);
                 }).AllowAnonymous();
 
+            messages.MapGet("Unread",
+                async (IMediator _mediator) =>
+                {
+                    var result = await _mediator.Send(new GetUnreadMessagesQuery());
+                    return result.IsSuccess ? Results.Ok(result) : Results.BadRequest(result);
+                });
+            messages.MapGet("read",
+                async (IMediator _mediator) =>
+                {
+                    var result = await _mediator.Send(new GetReadMessagesQuery());
+                    return result.IsSuccess ? Results.Ok(result) : Results.BadRequest(result);
+                });
             messages.MapGet("",
                 async (IMediator _mediator) =>
                 {

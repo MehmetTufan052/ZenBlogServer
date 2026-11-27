@@ -1,4 +1,5 @@
-﻿using ZenBlog.Application.Features.Blogs.Endpoints;
+﻿using ZenBlog.Application.Features.Abouts.Endpoints;
+using ZenBlog.Application.Features.Blogs.Endpoints;
 using ZenBlog.Application.Features.Categories.Endpoints;
 using ZenBlog.Application.Features.Comments.Endpoints;
 using ZenBlog.Application.Features.ContactInfos.Endpoints;
@@ -28,6 +29,8 @@ namespace ZenBlog.API.EndpointsRegistration
             app.RegisterMessageEndpoints();
 
             app.RegisterSocialEndpoints();
+
+            app.RegisterAboutEndpoints();
         } 
     }
 }
