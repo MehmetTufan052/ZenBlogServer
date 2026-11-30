@@ -31,7 +31,7 @@ namespace ZenBlog.Application.Features.Abouts.Endpoints
                 {
                     var results = await _mediator.Send(command);
                     return results.IsSuccess ? Results.Ok(results) : Results.BadRequest(results);
-                });
+                }).AllowAnonymous();
             abouts.MapPut(""
                 , async (IMediator _mediator,UpdateAboutCommand command) =>
                 {
@@ -44,7 +44,7 @@ namespace ZenBlog.Application.Features.Abouts.Endpoints
                 {
                     var results = await _mediator.Send(new RemoveAboutCommand(id));
                     return results.IsSuccess ? Results.Ok(results) : Results.BadRequest(results);
-                });
+                }).AllowAnonymous();
 
         }
     }
