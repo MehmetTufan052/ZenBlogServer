@@ -34,7 +34,7 @@ namespace ZenBlog.Application.Features.Blogs.Endpoints
             {
                 var response = await mediator.Send(command);
                 return response.IsSuccess ? Results.Ok(response) : Results.BadRequest(response);
-            });
+            }).AllowAnonymous();
 
             blogs.MapGet("{id}",
                 async (Guid id, IMediator mediator) =>
