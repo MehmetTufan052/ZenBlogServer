@@ -18,14 +18,14 @@ namespace ZenBlog.Application.Features.Comments.Endpoints
             {
                 var response = await _mediator.Send(new GetCommentsQuery());
                 return response.IsSuccess ? Results.Ok(response) : Results.BadRequest(response);
-            });
+            }).AllowAnonymous();
 
             comments.MapPost("",
                 async (CreateCommentCommand command, IMediator _mediator) =>
                 {
                     var response = await _mediator.Send(command);
                     return response.IsSuccess ? Results.Ok(response) : Results.BadRequest(response);
-                });
+                }).AllowAnonymous();
 
             comments.MapGet("{id}" ,
                 async (Guid id, IMediator _mediator) =>
